@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Advanced To-Do List</title>
+  <meta name="claude:search" content="An advanced interactive to-do list web app with priorities, due dates, inline editing, search, sorting, drag-and-drop reordering, undo delete, a progress bar and a dark mode. Tasks are remembered after reloading. Clean card layout; similar to a lightweight task manager.">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div>
+        <h1>My To-Do List</h1>
+        <p class="subtitle">Plan, prioritise and finish. Everything is saved in your browser.</p>
+      </div>
+      <button id="theme-btn" class="icon-btn" type="button" aria-label="Switch dark mode">&#9680;</button>
+    </header>
+
+    <form id="form" class="task-form" autocomplete="off">
+      <label class="sr-only" for="text">New task</label>
+      <input id="text" type="text" placeholder="What needs to be done?" maxlength="120">
+      <div class="row">
+        <label class="sr-only" for="priority">Priority</label>
+        <select id="priority">
+          <option value="low">Low priority</option>
+          <option value="medium" selected>Medium priority</option>
+          <option value="high">High priority</option>
+        </select>
+        <label class="sr-only" for="due">Due date</label>
+        <input id="due" type="date">
+        <button id="add-btn" type="submit">Add task</button>
+      </div>
+    </form>
+    <p id="error" class="error" role="alert" hidden>Please type a task first.</p>
+
+    <div class="progress" aria-hidden="true"><div id="bar" class="bar"></div></div>
+    <p id="progress-text" class="progress-text">0% complete</p>
+
+    <div class="toolbar">
+      <label class="sr-only" for="search">Search tasks</label>
+      <input id="search" type="search" placeholder="Search tasks...">
+      <label class="sr-only" for="sort">Sort tasks</label>
+      <select id="sort">
+        <option value="manual">Manual order</option>
+        <option value="due">Due date</option>
+        <option value="priority">Priority</option>
+        <option value="newest">Newest first</option>
+      </select>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter tasks">
+      <button class="filter active" data-filter="all" type="button">All <b id="n-all">0</b></button>
+      <button class="filter" data-filter="active" type="button">Active <b id="n-active">0</b></button>
+      <button class="filter" data-filter="done" type="button">Done <b id="n-done">0</b></button>
+    </div>
+
+    <ul id="list" class="task-list"></ul>
+    <p id="empty" class="empty" hidden>No tasks here yet.</p>
+    <p id="hint" class="hint" hidden>Tip: drag tasks to reorder, double-click a task to edit it.</p>
+
+    <div class="footer">
+      <p id="count" class="count">0 tasks left</p>
+      <button id="clear-btn" class="link-btn" type="button">Clear completed</button>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" hidden>
+    <span id="toast-text"></span>
+    <button id="undo-btn" type="button">Undo</button>
+  </div>
+</body>
+</html>
